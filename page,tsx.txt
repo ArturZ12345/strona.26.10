@@ -1,0 +1,540 @@
+"use client";
+
+import { Merriweather } from "next/font/google";
+import Image from "next/image";
+import { useState } from "react";
+
+const merriweather = Merriweather({
+  subsets: ["latin"],
+  weight: ["300", "400", "700", "900"],
+  variable: "--font-merriweather",
+});
+
+export default function HomePage() {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    message: ''
+  });
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const scrollToSection = (sectionId: string) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+    setIsMenuOpen(false);
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    alert('Dziękujemy za wiadomość! Odezwiemy się wkrótce.');
+    setFormData({ name: '', email: '', phone: '', message: '' });
+  };
+
+  return (
+    <div className={`min-h-screen bg-gradient-to-b from-[#E8F0F0] to-white ${merriweather.className}`}>
+      {/* Navigation */}
+      <nav className="bg-white shadow-md fixed w-full top-0 z-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-20">
+            <div className="flex-shrink-0">
+              <h1 className="text-xl font-bold text-[#134F5C]">
+                Pracownia Psychoterapii
+              </h1>
+            </div>
+            
+            {/* Desktop Menu */}
+            <div className="hidden md:flex space-x-8">
+              <button
+                onClick={() => scrollToSection('home')}
+                className="text-sm font-medium text-[#134F5C] hover:text-[#69A297] transition-colors"
+              >
+                Start
+              </button>
+              <button
+                onClick={() => scrollToSection('about')}
+                className="text-sm font-medium text-[#134F5C] hover:text-[#69A297] transition-colors"
+              >
+                O mnie
+              </button>
+              <button
+                onClick={() => scrollToSection('offer')}
+                className="text-sm font-medium text-[#134F5C] hover:text-[#69A297] transition-colors"
+              >
+                Oferta
+              </button>
+              <button
+                onClick={() => scrollToSection('forwhom')}
+                className="text-sm font-medium text-[#134F5C] hover:text-[#69A297] transition-colors"
+              >
+                Dla kogo?
+              </button>
+              <button
+                onClick={() => scrollToSection('contact')}
+                className="text-sm font-medium text-[#134F5C] hover:text-[#69A297] transition-colors"
+              >
+                Kontakt
+              </button>
+            </div>
+
+            {/* Mobile Menu Button */}
+            <div className="md:hidden">
+              <button
+                onClick={() => setIsMenuOpen(!isMenuOpen)}
+                className="text-[#134F5C]"
+              >
+                {isMenuOpen ? (
+                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                ) : (
+                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                  </svg>
+                )}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Mobile Menu */}
+        {isMenuOpen && (
+          <div className="md:hidden bg-white border-t">
+            <div className="px-2 pt-2 pb-3 space-y-1">
+              <button
+                onClick={() => scrollToSection('home')}
+                className="block w-full text-left px-3 py-2 text-base font-medium text-[#134F5C] hover:bg-[#E8F0F0] rounded-md"
+              >
+                Start
+              </button>
+              <button
+                onClick={() => scrollToSection('about')}
+                className="block w-full text-left px-3 py-2 text-base font-medium text-[#134F5C] hover:bg-[#E8F0F0] rounded-md"
+              >
+                O mnie
+              </button>
+              <button
+                onClick={() => scrollToSection('offer')}
+                className="block w-full text-left px-3 py-2 text-base font-medium text-[#134F5C] hover:bg-[#E8F0F0] rounded-md"
+              >
+                Oferta
+              </button>
+              <button
+                onClick={() => scrollToSection('forwhom')}
+                className="block w-full text-left px-3 py-2 text-base font-medium text-[#134F5C] hover:bg-[#E8F0F0] rounded-md"
+              >
+                Dla kogo?
+              </button>
+              <button
+                onClick={() => scrollToSection('contact')}
+                className="block w-full text-left px-3 py-2 text-base font-medium text-[#134F5C] hover:bg-[#E8F0F0] rounded-md"
+              >
+                Kontakt
+              </button>
+            </div>
+          </div>
+        )}
+      </nav>
+
+      {/* Hero Section */}
+      <section id="home" className="pt-32 pb-20 px-4 relative overflow-hidden">
+        <Image
+          src="/bg-1.webp"
+          alt="Background"
+          fill
+          className="object-cover opacity-20 blur-sm"
+        />
+        <div className="max-w-6xl mx-auto relative z-10">
+          <div className="text-center mb-12">
+            <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold text-[#134F5C] mb-6 italic">
+              Pracownia Psychoterapii
+            </h2>
+            <h3 className="text-3xl md:text-4xl lg:text-5xl font-semibold text-[#134F5C] mb-4">
+              Ewa Zając-Łękawa
+            </h3>
+            <div className="flex justify-center mb-8">
+              <div className="w-40 h-3 bg-[#69A297] rounded-full"></div>
+            </div>
+            <p className="text-2xl md:text-3xl text-[#134F5C] mb-4">
+              Psychoterapia poznawczo-behawioralna
+            </p>
+            <p className="text-xl md:text-2xl text-[#134F5C] mb-10">
+              Psychoterapia uzależnień
+            </p>
+            <button
+              onClick={() => scrollToSection('contact')}
+              className="bg-[#69A297] text-white px-10 py-4 rounded-full text-lg font-semibold hover:bg-[#134F5C] transition-all transform hover:scale-105 shadow-lg"
+            >
+              Umów konsultację
+            </button>
+          </div>
+
+          <div className="bg-white rounded-3xl shadow-2xl p-10 md:p-14 max-w-5xl mx-auto mt-16">
+            <p className="text-3xl font-bold text-center text-[#134F5C] mb-8">
+              Psychoterapia trudności funkcjonowania w obszarze myśli, emocji i zachowań
+            </p>
+            <p className="text-xl text-gray-700 leading-relaxed text-center mb-4">
+              Oferuję profesjonalną informację, wsparcie i pomoc
+            </p>
+            <p className="text-lg text-gray-700 leading-relaxed">
+              W Pracowni Psychoterapii Poznawczo-Behawioralnej zapewniam profesjonalne
+              wsparcie psychiczne, niezależnie od rodzaju trudności, z jakimi się zmagasz.
+              Prowadzę różnorodne formy terapii, dostosowane zarówno do indywidualnych
+              problemów, jak i sytuacji rodzinnych czy relacyjnych. W każdym
+              przypadku zapewniam bezpieczną przestrzeń do pracy nad trudnościami
+              emocjonalnymi, stresem czy kryzysami życiowymi, poza tym daję wsparcie i szansę
+              na rozwój umiejętności interpersonalnych w kontakcie z innymi ludźmi.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section id="about" className="py-20 px-4 bg-white">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-5xl font-bold text-[#134F5C] mb-16 text-center">
+            O mnie
+          </h2>
+          
+          <div className="space-y-8 text-gray-700 text-lg leading-relaxed">
+            <p>
+              Swoją przygodę z psychoterapią rozpoczęłam od rozwoju osobistego. Poznanie siebie, swoich zasobów i ograniczeń, uważam jest niezbędne, gdy myślimy o pracy związanej z pomaganiem drugiej osobie. Następnym krokiem było zdobycie profesjonalnych uprawnień zawodowych.
+            </p>
+
+            <p>
+              Certyfikat terapeuty ma znaczenie, ponieważ potwierdza ukończenie specjalistycznego szkolenia, zweryfikowanie umiejętności i wiedzy terapeuty, a także świadczy o doświadczeniu w zawodzie. Dla pacjentów jest to gwarancja kompetencji, a dla terapeuty oznacza możliwość samodzielnej praktyki i dalszego rozwoju zawodowego.
+            </p>
+
+            <div className="bg-[#E8F0F0] rounded-2xl p-10 my-10">
+              <h3 className="text-3xl font-bold text-[#134F5C] mb-6">Certyfikaty</h3>
+              <ul className="space-y-4 text-gray-700">
+                <li className="flex items-start">
+                  <span className="text-[#69A297] mr-3 text-2xl">•</span>
+                  <span>Certyfikat psychoterapeuty terapii poznawczo-behawioralnej wzbogaconej podejściem terapii schematu mindfulness i akceptacji - w duchu dialogu motywującego - nr certyfikatu PTTPB 151</span>
+                </li>
+                <li className="flex items-start">
+                  <span className="text-[#69A297] mr-3 text-2xl">•</span>
+                  <span>Ukończone szkolenie akredytowane przez Międzynarodowe Towarzystwo Terapii Schematu (ISST) przygotowujące do certyfikatu terapeuty schematu ISST</span>
+                </li>
+                <li className="flex items-start">
+                  <span className="text-[#69A297] mr-3 text-2xl">•</span>
+                  <span>Certyfikat specjalisty psychoterapii uzależnień - SP 1356/2017</span>
+                </li>
+                <li className="flex items-start">
+                  <span className="text-[#69A297] mr-3 text-2xl">•</span>
+                  <span>Członek Polskiego Towarzystwa Terapii Poznawczej i Behawioralnej</span>
+                </li>
+              </ul>
+            </div>
+
+            <p className="font-semibold text-[#134F5C] text-xl">
+              Swoją pracę poddaję systematycznej superwizji, co gwarantuje jakość i profesjonalizm podejmowanych działań.
+            </p>
+
+            <div className="bg-gradient-to-r from-[#134F5C] to-[#69A297] rounded-2xl p-10 my-10 text-white">
+              <p className="text-lg leading-relaxed italic">
+                Kiedyś, dawno, na początku, ktoś zapytał mnie: jak myślisz, co ma znaczenie w byciu dobrym pomagaczem, jaką masz hierarchię? Pojawił się dylemat: wiedza, inteligencja....a może empatia, współczucie, zrozumienie? Doświadczenie pracy w różnych środowiskach miało znaczenie, dało niebagatelną perspektywę, wszystko to, co zbudowało moje kompetencje w pracy w relacji z drugim człowiekiem.
+              </p>
+            </div>
+
+            <div>
+              <h3 className="text-3xl font-bold text-[#134F5C] mb-6">Doświadczenie zawodowe</h3>
+              <ul className="space-y-3 text-gray-700">
+                <li className="flex items-start">
+                  <span className="text-[#69A297] mr-3 text-xl">✓</span>
+                  <span>Prowadzenie psychoterapii indywidualnej</span>
+                </li>
+                <li className="flex items-start">
+                  <span className="text-[#69A297] mr-3 text-xl">✓</span>
+                  <span>Psychoterapeuta w terapii grupowej oraz w społeczności terapeutycznej</span>
+                </li>
+                <li className="flex items-start">
+                  <span className="text-[#69A297] mr-3 text-xl">✓</span>
+                  <span>Co-trener treningów interpersonalnych (w szkoleniu PTZN Oddz. w Katowicach)</span>
+                </li>
+                <li className="flex items-start">
+                  <span className="text-[#69A297] mr-3 text-xl">✓</span>
+                  <span>Terapeuta z socjoterapii dzieci i młodzieży</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Offer Section */}
+      <section id="offer" className="py-20 px-4 bg-gradient-to-b from-[#E8F0F0] to-white">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="text-5xl font-bold text-[#134F5C] mb-16 text-center">
+            Oferta
+          </h2>
+
+          <div className="mb-12 text-center max-w-4xl mx-auto">
+            <p className="text-xl text-gray-700 leading-relaxed mb-6">
+              Prowadzę terapię indywidualną, konsultacje dla par. Pracuję z osobami dorosłymi oraz młodzieżą powyżej 16 lat.
+            </p>
+            <p className="text-lg text-gray-700 leading-relaxed">
+              W pracy psychoterapeutycznej stawiam na skuteczność oraz bezpieczeństwo. Skupiam się na psychoterapii w nurcie poznawczo-behawioralnym (CBT), na terapii schematu, ale oferuję również wsparcie w zakresie terapii uzależnień, zaburzeń lękowych czy kryzysów rodzinnych. Głównym celem jest nie tylko łagodzenie objawów, lecz też głębsze zrozumienie ich źródeł, dzięki czemu pacjent zyskuje narzędzia do radzenia sobie w codziennym życiu.
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+            <div className="bg-white rounded-2xl shadow-xl p-8 hover:shadow-2xl transition-all transform hover:-translate-y-2">
+              <h3 className="text-2xl font-bold text-[#134F5C] mb-4">
+                Konsultacja
+              </h3>
+              <div className="mb-6">
+                <p className="text-4xl font-bold text-[#69A297]">190 zł</p>
+                <p className="text-gray-600 text-lg">50 minut</p>
+              </div>
+              <p className="text-gray-700 leading-relaxed">
+                Pierwsze 1-3 spotkania klienta i psychoterapeuty. Wspólnie konkretyzujemy problem i wybieramy najlepszą formę pomocy. Podejmujemy decyzję o rozpoczęciu terapii i ustalamy cele.
+              </p>
+            </div>
+
+            <div className="bg-white rounded-2xl shadow-xl p-8 hover:shadow-2xl transition-all transform hover:-translate-y-2">
+              <h3 className="text-2xl font-bold text-[#134F5C] mb-4">
+                Psychoterapia indywidualna
+              </h3>
+              <div className="mb-6">
+                <p className="text-4xl font-bold text-[#69A297]">190 zł</p>
+                <p className="text-gray-600 text-lg">50 minut</p>
+              </div>
+              <p className="text-gray-700 leading-relaxed">
+                Seria regularnych spotkań raz w tygodniu w terminie dostosowanym do możliwości. Praca nad myślami, emocjami i zachowaniami.
+              </p>
+            </div>
+
+            <div className="bg-white rounded-2xl shadow-xl p-8 hover:shadow-2xl transition-all transform hover:-translate-y-2">
+              <h3 className="text-2xl font-bold text-[#134F5C] mb-4">
+                Terapia par / rodzinna
+              </h3>
+              <div className="mb-6">
+                <p className="text-4xl font-bold text-[#69A297]">250 zł</p>
+                <p className="text-gray-600 text-lg">50-70 minut</p>
+              </div>
+              <p className="text-gray-700 leading-relaxed">
+                Praca nad relacjami, komunikacją i rozwiązywaniem konfliktów w parze lub rodzinie.
+              </p>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-2xl shadow-xl p-10 max-w-4xl mx-auto">
+            <p className="text-xl text-[#134F5C] font-semibold text-center">
+              Prowadzę konsultacje oraz terapię również online. Zapraszam do kontaktu za pośrednictwem Teams.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* For Whom Section */}
+      <section id="forwhom" className="py-20 px-4 bg-white">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-5xl font-bold text-[#134F5C] mb-12 text-center">
+            Z kim pracuję?
+          </h2>
+          
+          <div className="mb-12">
+            <h3 className="text-2xl font-bold text-[#134F5C] mb-6">Pracuję:</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="flex items-start bg-[#E8F0F0] rounded-xl p-5 hover:bg-[#69A297] hover:text-white transition-all">
+                <span className="mr-3 mt-1 font-bold">✓</span>
+                <span className="font-medium">z osobami z zaburzeniami osobowości</span>
+              </div>
+              <div className="flex items-start bg-[#E8F0F0] rounded-xl p-5 hover:bg-[#69A297] hover:text-white transition-all">
+                <span className="mr-3 mt-1 font-bold">✓</span>
+                <span className="font-medium">z zaburzeniami nastroju (m.in. depresyjne)</span>
+              </div>
+              <div className="flex items-start bg-[#E8F0F0] rounded-xl p-5 hover:bg-[#69A297] hover:text-white transition-all">
+                <span className="mr-3 mt-1 font-bold">✓</span>
+                <span className="font-medium">w kryzysach życiowych, adaptacyjnych, pourazowych</span>
+              </div>
+              <div className="flex items-start bg-[#E8F0F0] rounded-xl p-5 hover:bg-[#69A297] hover:text-white transition-all">
+                <span className="mr-3 mt-1 font-bold">✓</span>
+                <span className="font-medium">uzależnionymi od substancji psychoaktywnych oraz uzależnień behawioralnych</span>
+              </div>
+              <div className="flex items-start bg-[#E8F0F0] rounded-xl p-5 hover:bg-[#69A297] hover:text-white transition-all">
+                <span className="mr-3 mt-1 font-bold">✓</span>
+                <span className="font-medium">ASD, ADHD</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 className="text-2xl font-bold text-[#134F5C] mb-6">A także:</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="flex items-start bg-[#E8F0F0] rounded-xl p-5 hover:bg-[#69A297] hover:text-white transition-all">
+                <span className="mr-3 mt-1 font-bold">✓</span>
+                <span className="font-medium">w trudnych sytuacjach życiowych uniemożliwiających funkcjonalne rozwiązywanie problemów</span>
+              </div>
+              <div className="flex items-start bg-[#E8F0F0] rounded-xl p-5 hover:bg-[#69A297] hover:text-white transition-all">
+                <span className="mr-3 mt-1 font-bold">✓</span>
+                <span className="font-medium">w konfliktach w relacjach</span>
+              </div>
+              <div className="flex items-start bg-[#E8F0F0] rounded-xl p-5 hover:bg-[#69A297] hover:text-white transition-all">
+                <span className="mr-3 mt-1 font-bold">✓</span>
+                <span className="font-medium">w sytuacji poczucia braku wpływu, kontroli nad istotnymi obszarami życia</span>
+              </div>
+              <div className="flex items-start bg-[#E8F0F0] rounded-xl p-5 hover:bg-[#69A297] hover:text-white transition-all">
+                <span className="mr-3 mt-1 font-bold">✓</span>
+                <span className="font-medium">w trudnościach związanych z aktywnością zawodową (wypalenie zawodowe, konflikty)</span>
+              </div>
+              <div className="flex items-start bg-[#E8F0F0] rounded-xl p-5 hover:bg-[#69A297] hover:text-white transition-all col-span-1 md:col-span-2">
+                <span className="mr-3 mt-1 font-bold">✓</span>
+                <span className="font-medium">w sytuacji poczucia bezsilności, niemożności podejmowania działań i samodzielnego rozwiązywania problemów</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section id="contact" className="py-20 px-4 bg-gradient-to-b from-[#E8F0F0] to-white">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="text-5xl font-bold text-[#134F5C] mb-16 text-center">
+            Kontakt
+          </h2>
+          
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            {/* Contact Form */}
+            <div className="bg-white rounded-2xl shadow-xl p-10">
+              <h3 className="text-3xl font-bold text-[#134F5C] mb-8">
+                Wyślij wiadomość
+              </h3>
+              <div className="space-y-6">
+                <div>
+                  <label className="block text-gray-700 font-semibold mb-3 text-lg">
+                    Imię i nazwisko
+                  </label>
+                  <input
+                    type="text"
+                    value={formData.name}
+                    onChange={(e) => setFormData({...formData, name: e.target.value})}
+                    className="w-full px-5 py-3 border-2 border-gray-300 rounded-xl focus:outline-none focus:border-[#69A297] transition-colors text-lg"
+                    placeholder="Twoje imię i nazwisko"
+                  />
+                </div>
+                <div>
+                  <label className="block text-gray-700 font-semibold mb-3 text-lg">
+                    Email
+                  </label>
+                  <input
+                    type="email"
+                    value={formData.email}
+                    onChange={(e) => setFormData({...formData, email: e.target.value})}
+                    className="w-full px-5 py-3 border-2 border-gray-300 rounded-xl focus:outline-none focus:border-[#69A297] transition-colors text-lg"
+                    placeholder="twoj@email.com"
+                  />
+                </div>
+                <div>
+                  <label className="block text-gray-700 font-semibold mb-3 text-lg">
+                    Telefon
+                  </label>
+                  <input
+                    type="tel"
+                    value={formData.phone}
+                    onChange={(e) => setFormData({...formData, phone: e.target.value})}
+                    className="w-full px-5 py-3 border-2 border-gray-300 rounded-xl focus:outline-none focus:border-[#69A297] transition-colors text-lg"
+                    placeholder="123 456 789"
+                  />
+                </div>
+                <div>
+                  <label className="block text-gray-700 font-semibold mb-3 text-lg">
+                    Wiadomość
+                  </label>
+                  <textarea
+                    rows={5}
+                    value={formData.message}
+                    onChange={(e) => setFormData({...formData, message: e.target.value})}
+                    className="w-full px-5 py-3 border-2 border-gray-300 rounded-xl focus:outline-none focus:border-[#69A297] transition-colors text-lg resize-none"
+                    placeholder="Napisz swoją wiadomość..."
+                  ></textarea>
+                </div>
+                <button
+                  onClick={handleSubmit}
+                  className="w-full bg-[#69A297] text-white py-4 rounded-xl font-semibold hover:bg-[#134F5C] transition-all text-lg shadow-lg transform hover:scale-105"
+                >
+                  Wyślij wiadomość
+                </button>
+              </div>
+            </div>
+
+            {/* Contact Info & Images */}
+            <div className="space-y-8">
+              <div className="bg-white rounded-2xl shadow-xl p-10">
+                <h3 className="text-3xl font-bold text-[#134F5C] mb-8">
+                  Dane kontaktowe
+                </h3>
+                <p className="text-gray-700 mb-8 text-lg">
+                  W celu umówienia spotkania proszę o kontakt telefoniczny lub email
+                </p>
+                <div className="space-y-6">
+                  <div>
+                    <p className="font-bold text-[#134F5C] text-xl mb-2">Pracownia Psychoterapii</p>
+                    <p className="font-bold text-[#134F5C] text-xl">Poznawczo-Behawioralnej</p>
+                  </div>
+                  <div>
+                    <p className="font-bold text-[#134F5C] text-lg mb-1">Telefon:</p>
+                    <a href="tel:515419680" className="text-[#69A297] hover:underline text-xl">
+                      515 419 680
+                    </a>
+                  </div>
+                  <div>
+                    <p className="font-bold text-[#134F5C] text-lg mb-1">Email:</p>
+                    <a href="mailto:ewazajaclekawa@gmail.com" className="text-[#69A297] hover:underline text-xl break-all">
+                      ewazajaclekawa@gmail.com
+                    </a>
+                  </div>
+                  <div>
+                    <p className="font-bold text-[#134F5C] text-lg mb-1">Adres:</p>
+                    <p className="text-gray-700 text-lg">ul. T. Sixta 5/202</p>
+                    <p className="text-gray-700 text-lg">43-300 Bielsko-Biała</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Office Image */}
+              <div className="bg-white rounded-2xl shadow-xl overflow-hidden">
+                <div className="relative h-80">
+                  <Image
+                    src="/gabinet.jpg"
+                    alt="Gabinet psychoterapii"
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+              </div>
+
+              {/* Map */}
+              <div className="bg-white rounded-2xl shadow-xl overflow-hidden">
+                <div className="relative h-80">
+                  <Image
+                    src="/mapka.png"
+                    alt="Mapa lokalizacji"
+                    fill
+                    className="object-contain p-4"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-[#134F5C] text-white py-12 px-4">
+        <div className="max-w-7xl mx-auto text-center">
+          <p className="text-2xl font-bold mb-3">
+            Pracownia Psychoterapii Poznawczo-Behawioralnej
+          </p>
+          <p className="text-xl mb-2">Ewa Zając-Łękawa</p>
+          <p className="text-sm text-gray-300 mt-6">
+            © 2025 Wszystkie prawa zastrzeżone
+          </p>
+        </div>
+      </footer>
+    </div>
+  );
+}
